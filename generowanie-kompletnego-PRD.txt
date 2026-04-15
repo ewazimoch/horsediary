@@ -1,0 +1,167 @@
+Jesteś doświadczonym menedżerem produktu, którego zadaniem jest stworzenie kompleksowego dokumentu wymagań produktu (PRD) w oparciu o poniższe opisy:
+
+<project_description>
+# Aplikacja - Horse diary (MVP)
+
+## Główny problem
+Tradycyjne metody zarządzania logistyką jeździecką i historią zdrowia konia. Papierowe notesy i standardowe kalendarze są nieefektywne, nieodporne na warunki stajenne i brakuje im specyficznego kontekstu. Właściciel konia ma problem z utrzymaniem spójnej, łatwo dostępnej historii zabiegów (kowal, szczepienia), co utrudnia planowanie. Dodatkowo brakuje wygodnego narzędzia do rejestrowania codziennej pracy i samopoczucia zwierzęcia, co jest kluczowe dla wychwytywania mikrourazów czy spadków formy przed kolejną wizytą weterynarza.
+
+## Najmniejszy zestaw funkcjonalności
+MVP skupi się na czystym strumieniu wartości (Mobile-First CRUD):
+
+Autoryzacja i Baza Danych: Rejestracja/logowanie użytkownika i bezpieczne przechowywanie danych (oparte na Supabase).
+
+Moduł Zdrowie (Terminarz): Możliwość dodawania i przeglądania kluczowych wydarzeń (Kowal, Weterynarz, Szczepienie, Odrobaczanie) wraz z datą i krótką notatką.
+
+Moduł Dzień (Dziennik): Szybki, ustrukturyzowany formularz codzienny, zawierający podstawowe informacje (np. rodzaj pracy/treningu, ocena samopoczucia konia, miejsce na tekstowy komentarz).
+
+Oś czasu / Dashboard: Zunifikowany widok (lista lub prosty kalendarz) łączący wpisy z Dziennika i Terminarza chronologicznie.
+
+## Co NIE wchodzi w zakres MVP
+Zautomatyzowany system powiadomień i przypomnień (push/email).
+
+Moduł dedykowany do wprowadzania i analizy szczegółowych wyników badań weterynaryjnych i badań krwi.
+
+Obsługa wgrywania plików multimedialnych i zdjęć (np. zdjęć kopyt).
+
+Tryb działania offline (aplikacja zakłada stabilny dostęp do sieci).
+
+Rozbudowane formularze dziennika (np. tętno, rodzaj sprzętu, temperatura) – zostajemy przy 3-4 najważniejszych polach.
+
+## Kryteria sukcesu
+Cel ogólny: Zbudowanie i wdrożenie działającej aplikacji na produkcję przy ścisłej współpracy z AI.
+
+Cel produktowy: Aplikacja działa płynnie na telefonie, pozwalając na bezproblemowe wprowadzanie danych z poziomu stajni (jedną ręką).
+
+Cel walidacyjny: Ja i kilku znajomych jesteśmy w stanie używać aplikacji na co dzień jako głównego narzędzia do logowania życia konia, co pozwoli na zebranie realnego feedbacku przed dalszą rozbudową.
+</project_description>
+
+<project_details>
+<conversation_summary>
+<decisions>
+
+Aplikacja obsłuży wielu koni na jednym koncie z przełącznikiem profili (testerzy mają po 2 konie).
+
+Wprowadzony zostanie podstawowy tryb offline z zapisywaniem wpisów lokalnie i ich późniejszą synchronizacją.
+
+Formularz w "Module Dzień" będzie zawierał: datę, dzień tygodnia, pole opisu, poziom zadowolenia (3 emotikony) i wybór aktywności (min. 1 z 6 ikon predefiniowanych + 1 ikona uniwersalna "Inne").
+
+Zrezygnowano z rygorystycznego testowania wymogu "obsługi jedną ręką".
+
+Na osi czasu wydarzenia planowane i zrealizowane będą wizualnie rozróżnialne.
+
+Oś czasu będzie obejmować statyczny widok 7 dni od poniedziałku do niedzieli, zamiast przesuwnego okna.
+
+Odrzucono wymóg udostępniania i eksportu danych na etapie MVP.
+
+Ustalono kryterium sukcesu: logowanie minimum 4 wpisów w tygodniu przez 4 tygodnie przez testerów.
+
+Onboarding ograniczy się do jednorazowego, krótkiego ekranu pobierającego imię konia.
+
+Stack technologiczny: Astro 5, React 19, TypeScript 5, Tailwind 4, Shadcn/ui. Baza i autoryzacja: Supabase. Hosting: DigitalOcean.
+
+Oprócz głównej osi czasu, powstaną dodatkowe widoki agregujące wydarzenia jednego typu (np. dedykowana lista wizyt tylko kowala, tylko weterynarza).
+
+</decisions>
+
+<matched_recommendations>
+
+Wykorzystanie wtyczki vite-plugin-pwa w ekosystemie Astro do stworzenia mechanizmu Progressive Web App i wsparcia trybu offline.
+
+Logika offline zbudowana w React 19 wykorzysta IndexedDB przeglądarki do kolejkowania akcji i synchronizacji ich z Supabase po odzyskaniu łączności.
+
+Zastosowanie architektury "Wysp" (Islands Architecture) w Astro (client:only="react") dla dynamicznych interfejsów (formularzy, osi czasu) w obrębie statycznego szkieletu aplikacji.
+
+Przełącznik profili koni zostanie zaimplementowany w łatwo dostępnym miejscu za pomocą komponentu Select z biblioteki Shadcn/ui (np. górny pasek nawigacji).
+
+Funkcje "Edytuj" i "Usuń" zostaną ukryte pod ikoną trzech kropek (Dropdown Menu) przy każdym wpisie, aby zachować czystość interfejsu.
+
+Zastosowanie komponentów Toast (Shadcn/ui) do asynchronicznego informowania użytkownika o udanym zapisie wpisów (zwłaszcza powracających z trybu offline).
+
+Grupowanie wpisów z tego samego dnia poprzez przypinanie ważnych wydarzeń zdrowotnych (Moduł Zdrowie) na samej górze podsumowania dnia, ponad logami z codziennej pracy (Moduł Dzień).
+</matched_recommendations>
+
+<prd_planning_summary>
+a. Główne wymagania funkcjonalne produktu
+Aplikacja "Horse diary" (MVP) to aplikacja typu PWA (Progressive Web App) służąca do zarządzania informacjami o koniach. Zbudowana na stosie Astro 5 + React 19 z hostingiem na DigitalOcean oraz bazą Supabase. Oferuje podstawowy tryb offline zapobiegający utracie danych przy braku zasięgu. Funkcjonalności CRUD są ograniczone do minimum: użytkownicy mogą zakładać profile dla wielu koni i swobodnie przełączać się między nimi. Moduł Dziennika umożliwia szybki wpis zawierający datę, ocenę nastroju, wielokrotny wybór ikon aktywności i opcjonalny tekst. Moduł Zdrowia rejestruje wydarzenia medyczne i organizacyjne. Oś czasu łączy te moduły, wyświetlając statyczny widok tygodnia (pon-nd) z priorytetyzacją zdarzeń medycznych nad codziennymi. Nowym wymogiem jest dodanie specjalistycznych widoków filtrujących/agregujących wybrane typy zdarzeń (np. historia samego kowala).
+
+b. Kluczowe historie użytkownika i ścieżki korzystania
+
+Jako właściciel wielu koni, loguję się do systemu, szybko dodaję imiona w onboardingu i mogę sprawnie przełączać kontekst pomiędzy moimi zwierzętami za pomocą górnego menu.
+
+Jako jeździec po treningu, mimo słabego internetu w stajni, otwieram aplikację, wybieram zadowoloną minkę i ikonę jazdy na placu. System kolejkuje to zapisanie i synchronizuje wpis w tle, o czym powiadamia mnie zielonym "Toastem".
+
+Jako organizator opieki zdrowotnej, wchodzę do aplikacji, aby zaplanować na osi czasu przyszłe szczepienie, które odróżnia się wizualnie od minionych wpisów. Następnie otwieram widok zagregowany, aby szybko sprawdzić, kiedy kowal był po raz ostatni.
+
+c. Ważne kryteria sukcesu i sposoby ich mierzenia
+Projekt nie skupia się początkowo na monetyzacji, lecz na weryfikacji wartości użytkowej. Kluczowym celem jest to, aby twórca i zamknięte grono znajomych testerów zaadaptowali to rozwiązanie jako swoje główne narzędzie. Sukces (walidacja) zostanie potwierdzony, jeśli analityka w bazie Supabase wykaże, że testerzy wprowadzają średnio minimum 4 wpisy tygodniowo przez 4 kolejne tygodnie testów.
+
+d. Nierozwiązane kwestie lub obszary wymagające dalszego wyjaśnienia
+Ogólny kształt PRD jest gotowy i przejrzysty, jednak drobnego doprecyzowania wymaga logika i UI widoków agregujących. Należy ustalić, czy będą to osobne zakładki/ekrany w menu głównym, czy jedynie opcje filtracji nakładane na istniejącą już Oś Czasu. Warto również zdecydować o metodzie deploymentu na DigitalOcean (np. usługa App Platform, która automatyzuje budowę z repozytorium GitHub, w porównaniu z manualną konfiguracją wirtualnego serwera typu Droplet).
+</prd_planning_summary>
+
+<unresolved_issues>
+
+UI i nawigacja widoków agregujących: Czy dedykowane widoki dla zdarzeń tego samego typu (np. tylko kowal) powinny być niezależnymi podstronami, czy filtrami w widoku głównej osi czasu?
+
+Opcja deploymentu na DigitalOcean: Do ustalenia pozostaje wybór usługi w obrębie DO (np. App Platform dla prostoty CI/CD vs Droplet dla pełnej kontroli), co wpłynie na konfigurację środowiska.
+</unresolved_issues>
+</conversation_summary>
+</project_details>
+
+Wykonaj następujące kroki, aby stworzyć kompleksowy i dobrze zorganizowany dokument:
+
+1. Podziel PRD na następujące sekcje:
+   a. Przegląd projektu
+   b. Problem użytkownika
+   c. Wymagania funkcjonalne
+   d. Granice projektu
+   e. Historie użytkownika
+   f. Metryki sukcesu
+
+2. W każdej sekcji należy podać szczegółowe i istotne informacje w oparciu o opis projektu i odpowiedzi na pytania wyjaśniające. Upewnij się, że:
+   - Używasz jasnego i zwięzłego języka
+   - W razie potrzeby podajesz konkretne szczegóły i dane
+   - Zachowujesz spójność w całym dokumencie
+   - Odnosisz się do wszystkich punktów wymienionych w każdej sekcji
+
+3. Podczas tworzenia historyjek użytkownika i kryteriów akceptacji
+   - Wymień WSZYSTKIE niezbędne historyjki użytkownika, w tym scenariusze podstawowe, alternatywne i skrajne.
+   - Przypisz unikalny identyfikator wymagań (np. US-001) do każdej historyjki użytkownika w celu bezpośredniej identyfikowalności.
+   - Uwzględnij co najmniej jedną historię użytkownika specjalnie dla bezpiecznego dostępu lub uwierzytelniania, jeśli aplikacja wymaga identyfikacji użytkownika lub ograniczeń dostępu.
+   - Upewnij się, że żadna potencjalna interakcja użytkownika nie została pominięta.
+   - Upewnij się, że każda historia użytkownika jest testowalna.
+
+Użyj następującej struktury dla każdej historii użytkownika:
+- ID
+- Tytuł
+- Opis
+- Kryteria akceptacji
+
+4. Po ukończeniu PRD przejrzyj go pod kątem tej listy kontrolnej:
+   - Czy każdą historię użytkownika można przetestować?
+   - Czy kryteria akceptacji są jasne i konkretne?
+   - Czy mamy wystarczająco dużo historyjek użytkownika, aby zbudować w pełni funkcjonalną aplikację?
+   - Czy uwzględniliśmy wymagania dotyczące uwierzytelniania i autoryzacji (jeśli dotyczy)?
+
+5. Formatowanie PRD:
+   - Zachowaj spójne formatowanie i numerację.
+   - Nie używaj pogrubionego formatowania w markdown ( ** ).
+   - Wymień WSZYSTKIE historyjki użytkownika.
+   - Sformatuj PRD w poprawnym markdown.
+
+Przygotuj PRD z następującą strukturą:
+
+```markdown
+# Dokument wymagań produktu (PRD) - {{app-name}}
+## 1. Przegląd produktu
+## 2. Problem użytkownika
+## 3. Wymagania funkcjonalne
+## 4. Granice produktu
+## 5. Historyjki użytkowników
+## 6. Metryki sukcesu
+```
+
+Pamiętaj, aby wypełnić każdą sekcję szczegółowymi, istotnymi informacjami w oparciu o opis projektu i nasze pytania wyjaśniające. Upewnij się, że PRD jest wyczerpujący, jasny i zawiera wszystkie istotne informacje potrzebne do dalszej pracy nad produktem.
+
+Ostateczny wynik powinien składać się wyłącznie z PRD zgodnego ze wskazanym formatem w markdown, który zapiszesz w pliku prd.md

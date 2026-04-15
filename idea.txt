@@ -1,0 +1,11 @@
+<project-idea>
+Aplikacja o nazwie 'Horse diary' ma być terminarzem dla właściciela konia (lub koni). Ma ona w bardzo prosty i przystępny sposob umożliwić mu zapisywanie ważnych wydarzeń, takich jak np. wizyta kowala, szczepienia, odrobaczanie, wizyty weterynarza i dentysty. Może ona rownież umożliwiać zapisywanie wynikow badan i badan krwi. Dobrze jakby posiadała też podgląd na kalendarz, ktory umozlwi lokalizowanie w czasie ważnych wydarzeń. Ponadto aplikacja może wysyłać powiadomienia z informacją o zbliżającym się zaplanowanych wydarzeniu, lub o konieczności zaplanowania go zgodnie z harmonogramem. Kolejną funkcją aplikacji ma być opisywanie konkretnego dnia spędzonego z koniem według określonej struktury dla takiego wpisu.
+</project-idea>
+
+Jestem programistą i analizuje pomysł na projekt, nad którym będę pracował w ramach kursu 10xDevs. Interesuje mnie analiza pod kątem poniższych kryteriów:
+1. Czy aplikacja rozwiązuje realny problem?
+2. Czy w aplikacji można skupić się na 1-2 kluczowych funkcjach?
+3. Czy jestem w stanie wdrożyć ten pomysł do 6 tygodni pracując nad nim po godzinach z AI?
+4. Potencjalnych trudności
+
+Zanim przejdziesz do analizy pomysłu, zapytaj mnie o moje doświadczenie, preferowany stack technologiczny i inne istotne kwestie, które będą miały wpływ na realizację pomysłu.

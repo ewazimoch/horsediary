@@ -1,0 +1,33 @@
+# Aplikacja - Horse diary (MVP)
+
+## Główny problem
+Tradycyjne metody zarządzania logistyką jeździecką i historią zdrowia konia. Papierowe notesy i standardowe kalendarze są nieefektywne, nieodporne na warunki stajenne i brakuje im specyficznego kontekstu. Właściciel konia ma problem z utrzymaniem spójnej, łatwo dostępnej historii zabiegów (kowal, szczepienia), co utrudnia planowanie. Dodatkowo brakuje wygodnego narzędzia do rejestrowania codziennej pracy i samopoczucia zwierzęcia, co jest kluczowe dla wychwytywania mikrourazów czy spadków formy przed kolejną wizytą weterynarza.
+
+## Najmniejszy zestaw funkcjonalności
+MVP skupi się na czystym strumieniu wartości (Mobile-First CRUD):
+
+Autoryzacja i Baza Danych: Rejestracja/logowanie użytkownika i bezpieczne przechowywanie danych (oparte na Supabase).
+
+Moduł Zdrowie (Terminarz): Możliwość dodawania i przeglądania kluczowych wydarzeń (Kowal, Weterynarz, Szczepienie, Odrobaczanie) wraz z datą i krótką notatką.
+
+Moduł Dzień (Dziennik): Szybki, ustrukturyzowany formularz codzienny, zawierający podstawowe informacje (np. rodzaj pracy/treningu, ocena samopoczucia konia, miejsce na tekstowy komentarz).
+
+Oś czasu / Dashboard: Zunifikowany widok (lista lub prosty kalendarz) łączący wpisy z Dziennika i Terminarza chronologicznie.
+
+## Co NIE wchodzi w zakres MVP
+Zautomatyzowany system powiadomień i przypomnień (push/email).
+
+Moduł dedykowany do wprowadzania i analizy szczegółowych wyników badań weterynaryjnych i badań krwi.
+
+Obsługa wgrywania plików multimedialnych i zdjęć (np. zdjęć kopyt).
+
+Tryb działania offline (aplikacja zakłada stabilny dostęp do sieci).
+
+Rozbudowane formularze dziennika (np. tętno, rodzaj sprzętu, temperatura) – zostajemy przy 3-4 najważniejszych polach.
+
+## Kryteria sukcesu
+Cel ogólny: Zbudowanie i wdrożenie działającej aplikacji na produkcję przy ścisłej współpracy z AI.
+
+Cel produktowy: Aplikacja działa płynnie na telefonie, pozwalając na bezproblemowe wprowadzanie danych z poziomu stajni (jedną ręką).
+
+Cel walidacyjny: Ja i kilku znajomych jesteśmy w stanie używać aplikacji na co dzień jako głównego narzędzia do logowania życia konia, co pozwoli na zebranie realnego feedbacku przed dalszą rozbudową.
